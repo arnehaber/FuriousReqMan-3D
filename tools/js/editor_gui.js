@@ -50,6 +50,7 @@ function createNewPig() {
     guiParams.autoHeadshotY = true;
     guiParams.headshotY = autoDetectHeadHeight(currentPig) || 1.2;
     guiParams.headshotZ = 0;
+    if (typeof updateGroundPosition === 'function') updateGroundPosition();
     refreshUIFolders();
 }
 
@@ -266,7 +267,9 @@ function buildMainFolder() {
     undoCtrl = fMain.add(guiParams, 'undo').name('↩️ Rückgängig (0)');
     redoCtrl = fMain.add(guiParams, 'redo').name('↪️ Wiederholen (0)');
     fMain.add(guiParams, 'createNewPig').name('➕ Neues Schwein (Blanko)');
-    fMain.add(guiParams, 'pigType').step(1).min(0).name('🏷️ Schwein-Type').listen();
+    fMain.add(guiParams, 'pigType').step(1).min(0).name('🏷️ Schwein-Type').listen().onChange(() => {
+        if (typeof updateGroundPosition === 'function') updateGroundPosition();
+    });
     fMain.add(guiParams, 'autoHeadshotY').name('⚡ Kopfhöhe auto').listen().onChange(v => {
         if (v && currentPig) {
             const detected = autoDetectHeadHeight(currentPig);
@@ -275,6 +278,9 @@ function buildMainFolder() {
     });
     fMain.add(guiParams, 'headshotY').step(0.01).name('🎯 Kopfhöhe (Headshot Y)').listen().onChange(() => {
         guiParams.autoHeadshotY = false;
+    });
+    fMain.add(guiParams, 'showGround').name('🌱 Boden anzeigen').listen().onChange(visible => {
+        if (typeof setGroundVisible === 'function') setGroundVisible(visible);
     });
     fMain.add(guiParams, 'export').name('💾 CODE EXPORTIEREN');
     fMain.open();
@@ -641,6 +647,7 @@ function loadPig() {
     });
 
     scene.add(currentPig);
+    if (typeof updateGroundPosition === 'function') updateGroundPosition();
     refreshUIFolders();
 }
 

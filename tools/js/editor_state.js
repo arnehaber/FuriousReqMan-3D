@@ -73,6 +73,7 @@ const guiParams = {
     headshotY: 1.2,
     autoHeadshotY: true,
     headshotZ: 0,
+    showGround: true,
 
     undo: () => { if (typeof undo === 'function') undo(); },
     redo: () => { if (typeof redo === 'function') redo(); },

@@ -38,8 +38,87 @@ const dirLight2 = new THREE.DirectionalLight(0xffffff, 0.4);
 dirLight2.position.set(-5, 5, 5);
 scene.add(dirLight2);
 
-scene.add(new THREE.GridHelper(10, 10, 0x555555, 0x444444));
+/**
+ * Erzeugt eine prozedurale Bodentextur für den 3D-Editor.
+ * @returns {THREE.CanvasTexture}
+ */
+function createEditorGroundTexture() {
+    const size = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#2d3a27';
+    ctx.fillRect(0, 0, size, size);
+
+    const shades = ['#35462e', '#3f5236', '#283422', '#474232', '#222c1d'];
+    for (let i = 0; i < 6000; i++) {
+        const x = Math.random() * size;
+        const y = Math.random() * size;
+        const length = Math.random() * 6 + 2;
+        ctx.fillStyle = shades[Math.floor(Math.random() * shades.length)];
+        ctx.globalAlpha = Math.random() * 0.4 + 0.3;
+        ctx.fillRect(x, y, Math.random() * 3 + 1, length);
+    }
+    ctx.globalAlpha = 1.0;
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(4, 4);
+    return texture;
+}
+
+/**
+ * Liefert die Y-Position des Spielbodens relativ zum Schweine-Ursprung.
+ * Im Spiel stehen Schweine bei y = groundY + (type === 1 ? 1.1 : 1.0).
+ * @returns {number}
+ */
+function getEditorGroundY() {
+    const pigType = (typeof guiParams !== 'undefined') ? guiParams.pigType : 0;
+    return pigType === 1 ? -1.1 : -1.0;
+}
+
+const groundGeo = new THREE.PlaneGeometry(10, 10);
+const groundMat = new THREE.MeshStandardMaterial({
+    map: createEditorGroundTexture(),
+    roughness: 0.92,
+    metalness: 0.0,
+    side: THREE.DoubleSide
+});
+const groundMesh = new THREE.Mesh(groundGeo, groundMat);
+groundMesh.name = 'editorGround';
+groundMesh.rotation.x = -Math.PI / 2;
+groundMesh.receiveShadow = true;
+groundMesh.visible = (typeof guiParams !== 'undefined') ? Boolean(guiParams.showGround) : true;
+scene.add(groundMesh);
+
+const gridHelper = new THREE.GridHelper(10, 10, 0x555555, 0x444444);
+scene.add(gridHelper);
 scene.add(new THREE.AxesHelper(2));
+
+/**
+ * Richtet Boden und Gitter auf der korrekten Bodenhöhe des aktuellen Schweins aus.
+ */
+function updateGroundPosition() {
+    const groundY = getEditorGroundY();
+    groundMesh.position.y = groundY;
+    gridHelper.position.y = groundY + 0.002;
+}
+
+/**
+ * Schaltet die Sichtbarkeit des Bodens um.
+ * @param {boolean} visible
+ */
+function setGroundVisible(visible) {
+    groundMesh.visible = Boolean(visible);
+    if (typeof guiParams !== 'undefined') {
+        guiParams.showGround = Boolean(visible);
+    }
+}
+
+updateGroundPosition();
 
 // 6. Werkzeug-Modi & Auswahl-Sperre
 function setTransformMode(mode) {
