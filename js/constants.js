@@ -38,7 +38,8 @@ const WALL_PAINTINGS = [
     'img/wall/p13.png',
     'img/wall/p14.png',
     'img/wall/p15.png',
-    'img/wall/p16.png'
+    'img/wall/p16.png',
+    'img/wall/p17.png'
 ];
 
 // --- KONSTANTEN FÜR FERNKÄMPFER (Klasse 5) ---
