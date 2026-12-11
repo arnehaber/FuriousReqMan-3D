@@ -27,6 +27,36 @@ let isMapOpen = false;
 let discoveredMaps = []; 
 let currentMapLevelHash = "";
 
+// --- 3D ANAGLYPH STATE ---
+let anaglyphEffect = null;
+
+function isSettingsOpenSafe() {
+    return typeof isSettingsMenuOpen === 'function' && isSettingsMenuOpen();
+}
+
+function applyGame3DMode() {
+    if (!renderer) return;
+    const useAnaglyph = typeof gameSettings !== 'undefined' && gameSettings.mode3D === 'anaglyph';
+    if (useAnaglyph && typeof AnaglyphRenderer === 'function') {
+        if (!anaglyphEffect) {
+            anaglyphEffect = new AnaglyphRenderer(renderer, window.innerWidth, window.innerHeight, gameSettings.anaglyph);
+        } else {
+            anaglyphEffect.applySettings(gameSettings.anaglyph);
+        }
+    } else if (anaglyphEffect) {
+        anaglyphEffect.dispose();
+        anaglyphEffect = null;
+    }
+}
+window.applyGame3DMode = applyGame3DMode;
+
+function refreshHudLocalization() {
+    if (scoreDisplay) scoreDisplay.innerText = t('hud_score', { score: score });
+    if (timerDisplay) timerDisplay.innerText = t('hud_time', { time: timeLeft });
+    if (healthValueDisplay) healthValueDisplay.innerText = t('hud_hp', { hp: hp });
+}
+window.refreshHudLocalization = refreshHudLocalization;
+
 function applyGameConfiguration() {
     let config;
     if (currentGameMode === 'FREE') {
@@ -958,11 +988,15 @@ function animate3D() {
             }
         }
     }
-    renderer.render(scene, camera);
+    if (anaglyphEffect && typeof gameSettings !== 'undefined' && gameSettings.mode3D === 'anaglyph') {
+        anaglyphEffect.render(scene, camera);
+    } else {
+        renderer.render(scene, camera);
+    }
 }
 
 function handlePlayerMovement(timeScale) {
-    if (isGameOver || gameOverScreen.style.display === 'flex' || loadingScreen.style.display !== 'none') return;
+    if (isGameOver || gameOverScreen.style.display === 'flex' || loadingScreen.style.display !== 'none' || isSettingsOpenSafe()) return;
     if ((!isTouchDevice && document.pointerLockElement !== document.body) || isPaused || instructionsOverlay.style.display === 'flex' || hp <= 0 || timeLeft <= 0) return;
     const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion); const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion); forward.y = 0; forward.normalize(); right.y = 0; right.normalize();
     
@@ -1097,6 +1131,7 @@ function handlePlayerMovement(timeScale) {
 }
 
 function toggleHelp() {
+    if (isSettingsOpenSafe()) return;
     initAudio();
     if (instructionsOverlay.style.display === 'flex') {
         instructionsOverlay.style.display = 'none';
@@ -1137,10 +1172,10 @@ function toggleHelp() {
     }
 }
 
-function startPlayerJump() { if (isJumping || isPaused || timeLeft <= 0 || hp <= 0 || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex') return; isJumping = true; jumpVelocity = 0.42; }
+function startPlayerJump() { if (isJumping || isPaused || isSettingsOpenSafe() || timeLeft <= 0 || hp <= 0 || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex') return; isJumping = true; jumpVelocity = 0.42; }
 
 window.addEventListener('mousedown', (e) => {
-    if (isPaused || timeLeft <= 0 || hp <= 0 || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex') return;
+    if (isPaused || isSettingsOpenSafe() || timeLeft <= 0 || hp <= 0 || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex') return;
     initAudio(); 
     if (e.button === 0 && document.pointerLockElement === document.body) {
         if (isReloading) return; 
@@ -1247,7 +1282,7 @@ function hit3DPig(pig, isHeadshot) {
 }
 
 function reload() {
-    if (isReloading || currentAmmo === MAX_AMMO || timeLeft <= 0 || hp <= 0 || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex') return;
+    if (isReloading || isSettingsOpenSafe() || currentAmmo === MAX_AMMO || timeLeft <= 0 || hp <= 0 || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex') return;
     isReloading = true;
     reloadInterval = setInterval(() => {
         if (isPaused) return;
@@ -1264,10 +1299,17 @@ function updateAmmoUI() {
     }
 }
 
-function onMouseMove(e) { if (document.pointerLockElement !== document.body || isPaused || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex' || hp <= 0) return; camera.rotation.y -= e.movementX * 0.0022; camera.rotation.x -= e.movementY * 0.0022; camera.rotation.x = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, camera.rotation.x)); }
-function onWindowResize() { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); }
+function onMouseMove(e) { if (document.pointerLockElement !== document.body || isPaused || isSettingsOpenSafe() || loadingScreen.style.display !== 'none' || instructionsOverlay.style.display === 'flex' || hp <= 0) return; camera.rotation.y -= e.movementX * 0.0022; camera.rotation.x -= e.movementY * 0.0022; camera.rotation.x = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, camera.rotation.x)); }
+function onWindowResize() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    if (anaglyphEffect) {
+        anaglyphEffect.setSize(window.innerWidth, window.innerHeight);
+    }
+}
 
-function initLoadingScreen() { 
+function initLoadingScreen(preserveSelection = false) { 
     updateAmmoUI(); 
     
     const startSelect = document.getElementById('episode-select');
@@ -1300,7 +1342,7 @@ function initLoadingScreen() {
             selectElement.appendChild(option);
         });
         
-        selectElement.addEventListener('change', (e) => {
+        selectElement.onchange = (e) => {
             const val = e.target.value;
             if (val === 'FREE') {
                 currentGameMode = 'FREE';
@@ -1313,17 +1355,21 @@ function initLoadingScreen() {
             if (gameOverSelect && gameOverSelect !== selectElement) gameOverSelect.value = val;
             updateHighscoreTitle(val); 
             displayHighscores(); 
-        });
+        };
     }
 
     setupEpisodeDropdown(startSelect);
     setupEpisodeDropdown(gameOverSelect);
     
-    if (startSelect) {
-        startSelect.value = 'FREE';
+    const targetVal = preserveSelection
+        ? (currentGameMode === 'FREE' ? 'FREE' : String(activeEpisodeIndex))
+        : 'FREE';
+    if (!preserveSelection) {
         currentGameMode = 'FREE';
-        updateHighscoreTitle('FREE'); 
     }
+    if (startSelect) startSelect.value = targetVal;
+    if (gameOverSelect) gameOverSelect.value = targetVal;
+    updateHighscoreTitle(targetVal);
     
     displayHighscores(); 
     updateLoadButtonsState();
@@ -1387,7 +1433,7 @@ function showPauseMenu() {
         return;
     }
 
-    if (isGameOver || (loadingScreen && loadingScreen.style.display !== 'none') || (gameOverScreen && gameOverScreen.style.display === 'flex') || (instructionsOverlay && instructionsOverlay.style.display === 'flex')) return;
+    if (isGameOver || isSettingsOpenSafe() || (loadingScreen && loadingScreen.style.display !== 'none') || (gameOverScreen && gameOverScreen.style.display === 'flex') || (instructionsOverlay && instructionsOverlay.style.display === 'flex')) return;
     const editorOverlay = document.getElementById('editor-overlay');
     if (editorOverlay && editorOverlay.style.display === 'flex') return;
     if (typeof isAtLevelEnd !== 'undefined' && isAtLevelEnd) return;
@@ -1696,6 +1742,7 @@ function loadSavedGame(e) {
     if (instructionsOverlay) instructionsOverlay.style.display = 'none';
     const pauseMenu = document.getElementById('pause-menu');
     if (pauseMenu) pauseMenu.style.display = 'none';
+    applyGame3DMode();
 
     const startSelect = document.getElementById('episode-select');
     if (startSelect) {
@@ -1726,6 +1773,8 @@ function loadSavedGame(e) {
 function returnToMainMenu() {
     const pauseMenu = document.getElementById('pause-menu');
     if (pauseMenu) pauseMenu.style.display = 'none';
+    const settingsOverlay = document.getElementById('settings-overlay');
+    if (settingsOverlay) settingsOverlay.style.display = 'none';
 
     isGameOver = true;
     isPaused = false;
@@ -1766,7 +1815,7 @@ window.updateLoadButtonsState = updateLoadButtonsState;
 function pressStartButton(e) { 
     if(e) { e.stopPropagation(); e.preventDefault(); } 
     initAudio(); 
-    if (instructionsOverlay.style.display === 'flex') return; 
+    if (instructionsOverlay.style.display === 'flex' || isSettingsOpenSafe()) return; 
     
     if (!isTouchDevice) document.body.requestPointerLock(); 
     loadingScreen.style.opacity = 0; 
@@ -1809,18 +1858,17 @@ function init3D() {
 
     renderer = new THREE.WebGLRenderer({ antialias: true }); 
     renderer.setSize(window.innerWidth, window.innerHeight);
-    // Fügen Sie diese Zeilen hinzu:
-    renderer.outputEncoding = THREE.sRGBEncoding;
+    if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
     renderer.toneMappingExposure = 1.0;
-    renderer.gammaOutput = true;
     container.insertBefore(renderer.domElement, container.firstChild);
+    applyGame3DMode();
 
     ambientLight = new THREE.AmbientLight(0xffffff, AMBIENT_LIGHT * 0.5); scene.add(ambientLight);
     dirLight = new THREE.DirectionalLight(0xffcccc, GLOBAL_DIR_LIGHT * 0.6); dirLight.position.set(10, 20, -10); scene.add(dirLight);
 
     window.addEventListener('resize', onWindowResize);
-    document.body.addEventListener('click', () => { initAudio(); if (!isPaused && timeLeft > 0 && hp > 0 && loadingScreen.style.display === 'none' && gameOverScreen.style.display === 'none' && instructionsOverlay.style.display !== 'flex') { if (!isTouchDevice) document.body.requestPointerLock(); } });
+    document.body.addEventListener('click', () => { initAudio(); if (!isPaused && !isSettingsOpenSafe() && timeLeft > 0 && hp > 0 && loadingScreen.style.display === 'none' && gameOverScreen.style.display === 'none' && instructionsOverlay.style.display !== 'flex') { if (!isTouchDevice) document.body.requestPointerLock(); } });
     document.body.addEventListener('contextmenu', e => e.preventDefault()); 
     document.addEventListener('mousemove', onMouseMove);
 
@@ -1828,7 +1876,7 @@ function init3D() {
         if (document.pointerLockElement !== document.body) {
             const pauseMenu = document.getElementById('pause-menu');
             const isPauseOpen = pauseMenu && pauseMenu.style.display === 'flex';
-            if (!isGameOver && !isPaused && !isPauseOpen && (!loadingScreen || loadingScreen.style.display === 'none') && (!gameOverScreen || gameOverScreen.style.display === 'none') && (!instructionsOverlay || instructionsOverlay.style.display !== 'flex')) {
+            if (!isGameOver && !isPaused && !isPauseOpen && !isSettingsOpenSafe() && (!loadingScreen || loadingScreen.style.display === 'none') && (!gameOverScreen || gameOverScreen.style.display === 'none') && (!instructionsOverlay || instructionsOverlay.style.display !== 'flex')) {
                 showPauseMenu();
             }
         }
@@ -1837,9 +1885,13 @@ function init3D() {
 	window.addEventListener('keydown', (e) => {
 	    const editorOverlay = document.getElementById('editor-overlay');
 	    if (editorOverlay && editorOverlay.style.display === 'flex') return;
-	    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
 
         if (e.key === "Escape" || e.key === "Esc") {
+            if (isSettingsOpenSafe()) {
+                e.preventDefault();
+                closeSettingsMenu();
+                return;
+            }
             const pauseMenu = document.getElementById('pause-menu');
             if (pauseMenu && pauseMenu.style.display === 'flex') {
                 e.preventDefault();
@@ -1857,6 +1909,9 @@ function init3D() {
                 return;
             }
         }
+
+	    if (isSettingsOpenSafe()) return;
+	    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
 
 	    const key = e.key.toLowerCase();
         if (key in keysPressed) keysPressed[key] = true;
@@ -1885,6 +1940,7 @@ function init3D() {
 
 function startGame() {
 	applyGameConfiguration(); 
+    applyGame3DMode(); 
 	
     isGameOver = false;
     score = 0; currentAmmo = MAX_AMMO; hp = 100; isReloading = false; isPaused = false; isJumping = false; jumpVelocity = 0; playerCurrentGroundY = 0;
@@ -2112,8 +2168,9 @@ function proceedToNextLevelOrEnd() {
     }
 }
 
-// Initialisiere Lokalisierung, UI und dann die 3D Engine
+// Initialisiere Lokalisierung, Einstellungen, UI und dann die 3D Engine
 initLocalization(currentLang).then(() => {
+    if (typeof initSettingsUI === 'function') initSettingsUI();
     initMobileControls();
     updateHelpValues(); 
     init3D(); 

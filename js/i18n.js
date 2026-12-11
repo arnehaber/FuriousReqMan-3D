@@ -29,8 +29,9 @@ async function initLocalization(lang) {
 window.changeLanguage = function(lang) {
     initLocalization(lang).then(() => {
         // UI-Elemente aktualisieren, die dynamisch generiert werden
-        if (typeof initLoadingScreen === 'function') initLoadingScreen();
+        if (typeof initLoadingScreen === 'function') initLoadingScreen(true);
         if (typeof updateHelpValues === 'function') updateHelpValues();
+        if (typeof refreshHudLocalization === 'function') refreshHudLocalization();
     });
 }
 
