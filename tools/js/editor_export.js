@@ -6,6 +6,9 @@
 function generateExportCode() {
     if (typeof commitPendingGuiTransform === 'function') commitPendingGuiTransform();
     if (!currentPig) return;
+    if (typeof isWalkAnimationActive === 'function' && isWalkAnimationActive() && typeof restoreWalkRestPose === 'function') {
+        restoreWalkRestPose();
+    }
 
     const fmt = (n) => {
         const v = Math.round((Number(n) || 0) * 10000) / 10000;

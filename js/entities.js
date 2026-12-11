@@ -508,28 +508,29 @@ function createPigKlasse6() {
     const mat_6 = new THREE.MeshBasicMaterial({ color: 0x701818 });
     const mat_7 = new THREE.MeshPhongMaterial({ color: 0x7d6727 });
     const mat_8 = new THREE.MeshPhongMaterial({ color: 0xd6d9d9 });
+    const mat_9 = new THREE.MeshBasicMaterial({ color: 0x690505 });
 
     const staticGroup = new THREE.Group();
     staticGroup.name = "staticGroup";
 
     const hips_geo = new THREE.CylinderGeometry(0.35, 0.45, 0.52, 24);
-    if (typeof applyZombieRot === 'function') applyZombieRot(hips_geo, 0x656b50);
+    if (typeof applyZombieRot === 'function') applyZombieRot(hips_geo, 0x666553);
     const hips = new THREE.Mesh(hips_geo, mat_0);
     hips.name = "hips";
     hips.position.set(0, 0.52, 0.02);
-    hips.scale.set(1.05, 1, 0.8);
+    hips.scale.set(1.05, 1, 0.8419);
     staticGroup.add(hips);
 
     const skirtLower_geo = new THREE.CylinderGeometry(0.41, 0.56, 1.24, 24);
-    if (typeof applyZombieRot === 'function') applyZombieRot(skirtLower_geo, 0x626050);
+    if (typeof applyZombieRot === 'function') applyZombieRot(skirtLower_geo, 0x646351);
     const skirtLower = new THREE.Mesh(skirtLower_geo, mat_0);
     skirtLower.name = "skirtLower";
-    skirtLower.position.set(0.003, -0.2499, 0.0475);
-    skirtLower.scale.set(0.88, 0.8864, 0.78);
+    skirtLower.position.set(0.003, -0.151, 0.0068);
+    skirtLower.scale.set(0.954, 0.96, 0.9516);
     staticGroup.add(skirtLower);
 
     const waist_geo = new THREE.CylinderGeometry(0.33, 0.35, 0.32, 24);
-    if (typeof applyZombieRot === 'function') applyZombieRot(waist_geo, 0x6f645c);
+    if (typeof applyZombieRot === 'function') applyZombieRot(waist_geo, 0x6f615c);
     const waist = new THREE.Mesh(waist_geo, mat_1);
     waist.name = "waist";
     waist.position.set(0.0077, 1.0048, 0.0179);
@@ -537,7 +538,7 @@ function createPigKlasse6() {
     staticGroup.add(waist);
 
     const chestSkin_geo = new THREE.CylinderGeometry(0.37, 0.32, 0.46, 20);
-    if (typeof applyZombieRot === 'function') applyZombieRot(chestSkin_geo, 0x615b50);
+    if (typeof applyZombieRot === 'function') applyZombieRot(chestSkin_geo, 0x62664f);
     const chestSkin = new THREE.Mesh(chestSkin_geo, mat_2);
     chestSkin.name = "chestSkin";
     chestSkin.position.set(0, 1.26, 0.02);
@@ -545,14 +546,14 @@ function createPigKlasse6() {
     staticGroup.add(chestSkin);
 
     const backBodice_geo = new THREE.BoxGeometry(0.54, 0.45, 0.16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(backBodice_geo, 0x7e6e68);
+    if (typeof applyZombieRot === 'function') applyZombieRot(backBodice_geo, 0x6e7058);
     const backBodice = new THREE.Mesh(backBodice_geo, mat_3);
     backBodice.name = "backBodice";
     backBodice.position.set(0, 1.25, 0.16);
     staticGroup.add(backBodice);
 
     const bustierL_geo = new THREE.BoxGeometry(0.24, 0.5, 0.3);
-    if (typeof applyZombieRot === 'function') applyZombieRot(bustierL_geo, 0x5f5a4f);
+    if (typeof applyZombieRot === 'function') applyZombieRot(bustierL_geo, 0x636550);
     const bustierL = new THREE.Mesh(bustierL_geo, mat_0);
     bustierL.name = "bustierL";
     bustierL.position.set(0.2, 1.26, -0.04);
@@ -567,7 +568,7 @@ function createPigKlasse6() {
     staticGroup.add(bustierR);
 
     const bustL_geo = new THREE.SphereGeometry(0.17, 16, 14);
-    if (typeof applyZombieRot === 'function') applyZombieRot(bustL_geo, 0x636350);
+    if (typeof applyZombieRot === 'function') applyZombieRot(bustL_geo, 0x666154);
     const bustL = new THREE.Mesh(bustL_geo, mat_0);
     bustL.name = "bustL";
     bustL.position.set(0.19, 1.25, -0.15);
@@ -582,7 +583,7 @@ function createPigKlasse6() {
     staticGroup.add(bustR);
 
     const shoulders_geo = new THREE.CylinderGeometry(0.21, 0.38, 0.2, 20);
-    if (typeof applyZombieRot === 'function') applyZombieRot(shoulders_geo, 0x686853);
+    if (typeof applyZombieRot === 'function') applyZombieRot(shoulders_geo, 0x676853);
     const shoulders = new THREE.Mesh(shoulders_geo, mat_2);
     shoulders.name = "shoulders";
     shoulders.position.set(0, 1.52, 0.01);
@@ -590,21 +591,21 @@ function createPigKlasse6() {
     staticGroup.add(shoulders);
 
     const neck_geo = new THREE.CylinderGeometry(0.15, 0.21, 0.3, 16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(neck_geo, 0x685b57);
+    if (typeof applyZombieRot === 'function') applyZombieRot(neck_geo, 0x636350);
     const neck = new THREE.Mesh(neck_geo, mat_2);
     neck.name = "neck";
     neck.position.set(0, 1.72, -0.02);
     staticGroup.add(neck);
 
     const shoulderL_geo = new THREE.SphereGeometry(0.072, 12, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(shoulderL_geo, 0x676454);
+    if (typeof applyZombieRot === 'function') applyZombieRot(shoulderL_geo, 0x696555);
     const shoulderL = new THREE.Mesh(shoulderL_geo, mat_2);
     shoulderL.name = "shoulderL";
     shoulderL.position.set(0.42, 1.5, -0.01);
     staticGroup.add(shoulderL);
 
     const armL_geo = new THREE.CylinderGeometry(0.066, 0.046, 0.88, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(armL_geo, 0x6f5f5d);
+    if (typeof applyZombieRot === 'function') applyZombieRot(armL_geo, 0x695f57);
     const armL = new THREE.Mesh(armL_geo, mat_2);
     armL.name = "armL";
     armL.position.set(0.5715, 1.277, -0.0222);
@@ -622,14 +623,14 @@ function createPigKlasse6() {
     headGroup.name = "headGroup";
 
     const head_geo = new THREE.SphereGeometry(0.5, 24, 16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(head_geo, 0x666652);
+    if (typeof applyZombieRot === 'function') applyZombieRot(head_geo, 0x686654);
     const head = new THREE.Mesh(head_geo, mat_2);
     head.name = "head";
     head.position.set(0, 2.02, -0.08);
     headGroup.add(head);
 
     const snout_geo = new THREE.CylinderGeometry(0.24, 0.24, 0.35, 16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(snout_geo, 0x676a52);
+    if (typeof applyZombieRot === 'function') applyZombieRot(snout_geo, 0x686654);
     const snout = new THREE.Mesh(snout_geo, mat_2);
     snout.name = "snout";
     snout.position.set(0, 1.87, -0.6);
@@ -674,7 +675,7 @@ function createPigKlasse6() {
     tailGroup.name = "tailGroup";
 
     const tailJoint0_geo = new THREE.CylinderGeometry(0.04, 0.03, 0.15, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint0_geo, 0x686654);
+    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint0_geo, 0x666452);
     const tailJoint0 = new THREE.Mesh(tailJoint0_geo, mat_2);
     tailJoint0.name = "tailJoint0";
     tailJoint0.position.set(0, 0.5, 0.42);
@@ -682,7 +683,7 @@ function createPigKlasse6() {
     tailGroup.add(tailJoint0);
 
     const tailJoint1_geo = new THREE.CylinderGeometry(0.04, 0.03, 0.15, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint1_geo, 0x646351);
+    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint1_geo, 0x5e5d4d);
     const tailJoint1 = new THREE.Mesh(tailJoint1_geo, mat_2);
     tailJoint1.name = "tailJoint1";
     tailJoint1.position.set(0, 0.56, 0.5);
@@ -690,7 +691,7 @@ function createPigKlasse6() {
     tailGroup.add(tailJoint1);
 
     const tailJoint2_geo = new THREE.CylinderGeometry(0.04, 0.03, 0.15, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint2_geo, 0x645b53);
+    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint2_geo, 0x655d54);
     const tailJoint2 = new THREE.Mesh(tailJoint2_geo, mat_2);
     tailJoint2.name = "tailJoint2";
     tailJoint2.position.set(0.0466, 0.62, 0.58);
@@ -698,7 +699,7 @@ function createPigKlasse6() {
     tailGroup.add(tailJoint2);
 
     const tailJoint3_geo = new THREE.CylinderGeometry(0.04, 0.03, 0.15, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint3_geo, 0x61644e);
+    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint3_geo, 0x655f53);
     const tailJoint3 = new THREE.Mesh(tailJoint3_geo, mat_2);
     tailJoint3.name = "tailJoint3";
     tailJoint3.position.set(0.0804, 0.68, 0.66);
@@ -706,7 +707,7 @@ function createPigKlasse6() {
     tailGroup.add(tailJoint3);
 
     const tailJoint4_geo = new THREE.CylinderGeometry(0.04, 0.03, 0.15, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint4_geo, 0x635d52);
+    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint4_geo, 0x695e57);
     const tailJoint4 = new THREE.Mesh(tailJoint4_geo, mat_2);
     tailJoint4.name = "tailJoint4";
     tailJoint4.position.set(0.0582, 0.74, 0.74);
@@ -714,7 +715,7 @@ function createPigKlasse6() {
     tailGroup.add(tailJoint4);
 
     const tailJoint5_geo = new THREE.CylinderGeometry(0.04, 0.03, 0.15, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint5_geo, 0x676454);
+    if (typeof applyZombieRot === 'function') applyZombieRot(tailJoint5_geo, 0x72695d);
     const tailJoint5 = new THREE.Mesh(tailJoint5_geo, mat_2);
     tailJoint5.name = "tailJoint5";
     tailJoint5.position.set(0.0084, 0.8, 0.82);
@@ -758,7 +759,7 @@ function createPigKlasse6() {
     staticGroup.add(earringR);
 
     const lips_geo = new THREE.CylinderGeometry(0.14, 0.14, 0.06, 16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(lips_geo, 0x666752);
+    if (typeof applyZombieRot === 'function') applyZombieRot(lips_geo, 0x686c53);
     const lips = new THREE.Mesh(lips_geo, mat_2);
     lips.name = "lips";
     lips.position.set(0, 1.84, -0.62);
@@ -766,7 +767,7 @@ function createPigKlasse6() {
     staticGroup.add(lips);
 
     const lashL_geo = new THREE.BoxGeometry(0.18, 0.035, 0.08);
-    if (typeof applyZombieRot === 'function') applyZombieRot(lashL_geo, 0x5b6148);
+    if (typeof applyZombieRot === 'function') applyZombieRot(lashL_geo, 0x605850);
     const lashL = new THREE.Mesh(lashL_geo, mat_2);
     lashL.name = "lashL";
     lashL.position.set(0.28, 2.18, -0.49);
@@ -795,7 +796,7 @@ function createPigKlasse6() {
     staticGroup.add(bustR_2_2);
 
     const armL_2_geo = new THREE.CylinderGeometry(0.066, 0.046, 0.88, 12);
-    if (typeof applyZombieRot === 'function') applyZombieRot(armL_2_geo, 0x63664f);
+    if (typeof applyZombieRot === 'function') applyZombieRot(armL_2_geo, 0x696456);
     const armL_2 = new THREE.Mesh(armL_2_geo, mat_2);
     armL_2.name = "armL_2";
     armL_2.position.set(0.4663, 0.9245, -0.005);
@@ -809,25 +810,23 @@ function createPigKlasse6() {
 
     const Bag = new THREE.Group();
     Bag.name = "Bag";
-    Bag.position.set(0.0322, -0.0023, 0.1178);
+    Bag.position.set(0.0322, 0.0025, 0.1224);
 
     const handbagFlap_geo = new THREE.BoxGeometry(0.14, 0.055, 0.225);
-    if (typeof applyZombieRot === 'function') applyZombieRot(handbagFlap_geo, 0x646850);
-    const handbagFlap = new THREE.Mesh(handbagFlap_geo, mat_2);
+    const handbagFlap = new THREE.Mesh(handbagFlap_geo, mat_9);
     handbagFlap.name = "handbagFlap";
     handbagFlap.position.set(-0.5333, 0.5673, -0.08);
     Bag.add(handbagFlap);
 
     const handbagBody_geo = new THREE.BoxGeometry(0.13, 0.23, 0.22);
-    if (typeof applyZombieRot === 'function') applyZombieRot(handbagBody_geo, 0x586346);
-    const handbagBody = new THREE.Mesh(handbagBody_geo, mat_2);
+    const handbagBody = new THREE.Mesh(handbagBody_geo, mat_9);
     handbagBody.name = "handbagBody";
     handbagBody.position.set(-0.54, 0.48, -0.08);
     Bag.add(handbagBody);
 
     const handbagHandle_geo = new THREE.TorusGeometry(0.062, 0.01, 8, 16, 3.1416);
-    if (typeof applyZombieRot === 'function') applyZombieRot(handbagHandle_geo, 0x676054);
-    const handbagHandle = new THREE.Mesh(handbagHandle_geo, mat_2);
+    if (typeof applyZombieRot === 'function') applyZombieRot(handbagHandle_geo, 0x655f54);
+    const handbagHandle = new THREE.Mesh(handbagHandle_geo, mat_0);
     handbagHandle.name = "handbagHandle";
     handbagHandle.position.set(-0.54, 0.6, -0.08);
     handbagHandle.rotation.set(0, 1.5708, 0);
@@ -846,38 +845,35 @@ function createPigKlasse6() {
     const leg0_geo = _buildBufferGeo([0,0.54,0.115,0.0499,0.54,0.1036,0.0899,0.54,0.0717,0.1121,0.54,0.0256,0.1121,0.54,-0.0256,0.0899,0.54,-0.0717,0.0499,0.54,-0.1036,0,0.54,-0.115,-0.0499,0.54,-0.1036,-0.0899,0.54,-0.0717,-0.1121,0.54,-0.0256,-0.1121,0.54,0.0256,-0.0899,0.54,0.0717,-0.0499,0.54,0.1036,0,0.54,0.115,0,-0.54,0.065,0.0282,-0.54,0.0586,0.0508,-0.54,0.0405,0.0634,-0.54,0.0145,0.0634,-0.54,-0.0145,0.0508,-0.54,-0.0405,0.0282,-0.54,-0.0586,0,-0.54,-0.065,-0.0282,-0.54,-0.0586,-0.0508,-0.54,-0.0405,-0.0634,-0.54,-0.0145,-0.0634,-0.54,0.0145,-0.0508,-0.54,0.0405,-0.0282,-0.54,0.0586,0,-0.54,0.065,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0.115,0.0499,0.54,0.1036,0.0899,0.54,0.0717,0.1121,0.54,0.0256,0.1121,0.54,-0.0256,0.0899,0.54,-0.0717,0.0499,0.54,-0.1036,0,0.54,-0.115,-0.0499,0.54,-0.1036,-0.0899,0.54,-0.0717,-0.1121,0.54,-0.0256,-0.1121,0.54,0.0256,-0.0899,0.54,0.0717,-0.0499,0.54,0.1036,0,0.54,0.115,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0.065,0.0282,-0.54,0.0586,0.0508,-0.54,0.0405,0.0634,-0.54,0.0145,0.0634,-0.54,-0.0145,0.0508,-0.54,-0.0405,0.0282,-0.54,-0.0586,0,-0.54,-0.065,-0.0282,-0.54,-0.0586,-0.0508,-0.54,-0.0405,-0.0634,-0.54,-0.0145,-0.0634,-0.54,0.0145,-0.0508,-0.54,0.0405,-0.0282,-0.54,0.0586,0,-0.54,0.065], [0,-0.0462,0.9989,0.4334,-0.0462,0.9,0.781,-0.0462,0.6228,0.9739,-0.0462,0.2223,0.9739,-0.0462,-0.2223,0.781,-0.0462,-0.6228,0.4334,-0.0462,-0.9,0,-0.0462,-0.9989,-0.4334,-0.0462,-0.9,-0.781,-0.0462,-0.6228,-0.9739,-0.0462,-0.2223,-0.9739,-0.0462,0.2223,-0.781,-0.0462,0.6228,-0.4334,-0.0462,0.9,0,-0.0462,0.9989,0,-0.0462,0.9989,0.4334,-0.0462,0.9,0.781,-0.0462,0.6228,0.9739,-0.0462,0.2223,0.9739,-0.0462,-0.2223,0.781,-0.0462,-0.6228,0.4334,-0.0462,-0.9,0,-0.0462,-0.9989,-0.4334,-0.0462,-0.9,-0.781,-0.0462,-0.6228,-0.9739,-0.0462,-0.2223,-0.9739,-0.0462,0.2223,-0.781,-0.0462,0.6228,-0.4334,-0.0462,0.9,0,-0.0462,0.9989,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0], [0,1,0.0714,1,0.1429,1,0.2143,1,0.2857,1,0.3571,1,0.4286,1,0.5,1,0.5714,1,0.6429,1,0.7143,1,0.7857,1,0.8571,1,0.9286,1,1,1,0,0,0.0714,0,0.1429,0,0.2143,0,0.2857,0,0.3571,0,0.4286,0,0.5,0,0.5714,0,0.6429,0,0.7143,0,0.7857,0,0.8571,0,0.9286,0,1,0,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1,0.5,0.9505,0.7169,0.8117,0.8909,0.6113,0.9875,0.3887,0.9875,0.1883,0.8909,0.0495,0.7169,0,0.5,0.0495,0.2831,0.1883,0.1091,0.3887,0.0125,0.6113,0.0125,0.8117,0.1091,0.9505,0.2831,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1,0.5,0.9505,0.2831,0.8117,0.1091,0.6113,0.0125,0.3887,0.0125,0.1883,0.1091,0.0495,0.2831,0,0.5,0.0495,0.7169,0.1883,0.8909,0.3887,0.9875,0.6113,0.9875,0.8117,0.8909,0.9505,0.7169,1,0.5], [0.2497,0.2308,0.2308,0.2497,0.2308,0.2308,0.2497,0.2308,0.2308,0.2567,0.2372,0.2372,0.2567,0.2372,0.2372,0.2567,0.2372,0.2372,0.3122,0.3594,0.2469,0.3122,0.3594,0.2469,0.3122,0.3594,0.2469,0.4458,0.3198,0.3779,0.4458,0.3198,0.3779,0.4458,0.3198,0.3779,0.5633,0.4041,0.4776,0.5633,0.4041,0.4776,0.5633,0.4041,0.4776,0.3527,0.4061,0.2789,0.3527,0.4061,0.2789,0.3527,0.4061,0.2789,0.4006,0.4685,0.2954,0.4006,0.4685,0.2954,0.4006,0.4685,0.2954,0.7349,0.4533,0.5151,0.7349,0.4533,0.5151,0.7349,0.4533,0.5151,0.5893,0.4228,0.4997,0.5893,0.4228,0.4997,0.5893,0.4228,0.4997,0.4965,0.5806,0.366,0.4965,0.5806,0.366,0.4965,0.5806,0.366,0.4053,0.474,0.2988,0.4053,0.474,0.2988,0.4053,0.474,0.2988,0.3178,0.3658,0.2513,0.3178,0.3658,0.2513,0.3178,0.3658,0.2513,0.5024,0.3604,0.4259,0.5024,0.3604,0.4259,0.5024,0.3604,0.4259,0.2756,0.2547,0.2547,0.2756,0.2547,0.2547,0.2756,0.2547,0.2547,0.9174,0.5659,0.643,0.9174,0.5659,0.643,0.9174,0.5659,0.643,0.2244,0.2074,0.2074,0.2244,0.2074,0.2074,0.2244,0.2074,0.2074,0.2743,0.2535,0.2535,0.2743,0.2535,0.2535,0.2743,0.2535,0.2535,0.2885,0.3321,0.2281,0.2885,0.3321,0.2281,0.2885,0.3321,0.2281,0.8905,0.5493,0.6242,0.8905,0.5493,0.6242,0.8905,0.5493,0.6242,0.278,0.32,0.2198,0.278,0.32,0.2198,0.278,0.32,0.2198,0.4953,0.3553,0.4199,0.4953,0.3553,0.4199,0.4953,0.3553,0.4199,0.3303,0.3802,0.2612,0.3303,0.3802,0.2612,0.3303,0.3802,0.2612,0.4485,0.5246,0.3307,0.4485,0.5246,0.3307,0.4485,0.5246,0.3307,0.2538,0.2346,0.2346,0.2538,0.2346,0.2346,0.2538,0.2346,0.2346,0.7576,0.4673,0.531,0.7576,0.4673,0.531,0.7576,0.4673,0.531,0.3671,0.4226,0.2903,0.3671,0.4226,0.2903,0.3671,0.4226,0.2903,0.2308,0.2133,0.2133,0.2308,0.2133,0.2133,0.2308,0.2133,0.2133,0.3429,0.3947,0.2711,0.3429,0.3947,0.2711,0.3429,0.3947,0.2711,0.8883,0.5479,0.6227,0.8883,0.5479,0.6227,0.8883,0.5479,0.6227,0.3925,0.459,0.2894,0.3925,0.459,0.2894,0.3925,0.459,0.2894], [0,15,1,15,16,1,1,16,2,16,17,2,2,17,3,17,18,3,3,18,4,18,19,4,4,19,5,19,20,5,5,20,6,20,21,6,6,21,7,21,22,7,7,22,8,22,23,8,8,23,9,23,24,9,9,24,10,24,25,10,10,25,11,25,26,11,11,26,12,26,27,12,12,27,13,27,28,13,13,28,14,28,29,14,44,45,30,45,46,31,46,47,32,47,48,33,48,49,34,49,50,35,50,51,36,51,52,37,52,53,38,53,54,39,54,55,40,55,56,41,56,57,42,57,58,43,74,73,59,75,74,60,76,75,61,77,76,62,78,77,63,79,78,64,80,79,65,81,80,66,82,81,67,83,82,68,84,83,69,85,84,70,86,85,71,87,86,72]);
     const leg0 = new THREE.Mesh(leg0_geo, mat_2);
     leg0.name = "leg0";
-    leg0.position.set(-0.2, -0.46, 0.04);
+    leg0.position.set(-0.2, -0.46, 0.0002);
 
     const heelR_sandalGroup = new THREE.Group();
     heelR_sandalGroup.name = "heelR_sandalGroup";
 
     const heelR_sole_geo = new THREE.BoxGeometry(0.13, 0.035, 0.27);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_sole_geo, 0x5b5c4b);
-    const heelR_sole = new THREE.Mesh(heelR_sole_geo, mat_2);
+    const heelR_sole = new THREE.Mesh(heelR_sole_geo, mat_9);
     heelR_sole.name = "heelR_sole";
     heelR_sole.position.set(0.0008, -0.6131, -0.0532);
     heelR_sole.rotation.set(-0.3248, -0.0322, 0.0072);
     heelR_sandalGroup.add(heelR_sole);
 
     const heelR_spike_geo = new THREE.CylinderGeometry(0.015, 0.009, 0.15, 32);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_spike_geo, 0x666253);
-    const heelR_spike = new THREE.Mesh(heelR_spike_geo, mat_2);
+    const heelR_spike = new THREE.Mesh(heelR_spike_geo, mat_9);
     heelR_spike.name = "heelR_spike";
     heelR_spike.position.set(0, -0.51, 0.07);
     heelR_spike.scale.set(1, 2.0184, 1);
     heelR_sandalGroup.add(heelR_spike);
 
     const heelR_ankleStrap_geo = new THREE.TorusGeometry(0.072, 0.012, 8, 16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_ankleStrap_geo, 0x6a6856);
-    const heelR_ankleStrap = new THREE.Mesh(heelR_ankleStrap_geo, mat_2);
+    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_ankleStrap_geo, 0x615a51);
+    const heelR_ankleStrap = new THREE.Mesh(heelR_ankleStrap_geo, mat_0);
     heelR_ankleStrap.name = "heelR_ankleStrap";
     heelR_ankleStrap.position.set(0, -0.42, 0);
     heelR_ankleStrap.rotation.set(1.5708, 0, 0);
     heelR_sandalGroup.add(heelR_ankleStrap);
 
     const heelR_toeStrap_geo = new THREE.BoxGeometry(0.135, 0.025, 0.045);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_toeStrap_geo, 0x555a45);
-    const heelR_toeStrap = new THREE.Mesh(heelR_toeStrap_geo, mat_2);
+    const heelR_toeStrap = new THREE.Mesh(heelR_toeStrap_geo, mat_9);
     heelR_toeStrap.name = "heelR_toeStrap";
     heelR_toeStrap.position.set(0.0038, -0.5833, -0.0993);
     heelR_toeStrap.rotation.set(-0.6675, -0.018, 0.0228);
@@ -889,7 +885,7 @@ function createPigKlasse6() {
     const leg1_geo = _buildBufferGeo([0,0.54,0.115,0.0499,0.54,0.1036,0.0899,0.54,0.0717,0.1121,0.54,0.0256,0.1121,0.54,-0.0256,0.0899,0.54,-0.0717,0.0499,0.54,-0.1036,0,0.54,-0.115,-0.0499,0.54,-0.1036,-0.0899,0.54,-0.0717,-0.1121,0.54,-0.0256,-0.1121,0.54,0.0256,-0.0899,0.54,0.0717,-0.0499,0.54,0.1036,0,0.54,0.115,0,-0.54,0.065,0.0282,-0.54,0.0586,0.0508,-0.54,0.0405,0.0634,-0.54,0.0145,0.0634,-0.54,-0.0145,0.0508,-0.54,-0.0405,0.0282,-0.54,-0.0586,0,-0.54,-0.065,-0.0282,-0.54,-0.0586,-0.0508,-0.54,-0.0405,-0.0634,-0.54,-0.0145,-0.0634,-0.54,0.0145,-0.0508,-0.54,0.0405,-0.0282,-0.54,0.0586,0,-0.54,0.065,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0,0,0.54,0.115,0.0499,0.54,0.1036,0.0899,0.54,0.0717,0.1121,0.54,0.0256,0.1121,0.54,-0.0256,0.0899,0.54,-0.0717,0.0499,0.54,-0.1036,0,0.54,-0.115,-0.0499,0.54,-0.1036,-0.0899,0.54,-0.0717,-0.1121,0.54,-0.0256,-0.1121,0.54,0.0256,-0.0899,0.54,0.0717,-0.0499,0.54,0.1036,0,0.54,0.115,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0,0,-0.54,0.065,0.0282,-0.54,0.0586,0.0508,-0.54,0.0405,0.0634,-0.54,0.0145,0.0634,-0.54,-0.0145,0.0508,-0.54,-0.0405,0.0282,-0.54,-0.0586,0,-0.54,-0.065,-0.0282,-0.54,-0.0586,-0.0508,-0.54,-0.0405,-0.0634,-0.54,-0.0145,-0.0634,-0.54,0.0145,-0.0508,-0.54,0.0405,-0.0282,-0.54,0.0586,0,-0.54,0.065], [0,-0.0462,0.9989,0.4334,-0.0462,0.9,0.781,-0.0462,0.6228,0.9739,-0.0462,0.2223,0.9739,-0.0462,-0.2223,0.781,-0.0462,-0.6228,0.4334,-0.0462,-0.9,0,-0.0462,-0.9989,-0.4334,-0.0462,-0.9,-0.781,-0.0462,-0.6228,-0.9739,-0.0462,-0.2223,-0.9739,-0.0462,0.2223,-0.781,-0.0462,0.6228,-0.4334,-0.0462,0.9,0,-0.0462,0.9989,0,-0.0462,0.9989,0.4334,-0.0462,0.9,0.781,-0.0462,0.6228,0.9739,-0.0462,0.2223,0.9739,-0.0462,-0.2223,0.781,-0.0462,-0.6228,0.4334,-0.0462,-0.9,0,-0.0462,-0.9989,-0.4334,-0.0462,-0.9,-0.781,-0.0462,-0.6228,-0.9739,-0.0462,-0.2223,-0.9739,-0.0462,0.2223,-0.781,-0.0462,0.6228,-0.4334,-0.0462,0.9,0,-0.0462,0.9989,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0], [0,1,0.0714,1,0.1429,1,0.2143,1,0.2857,1,0.3571,1,0.4286,1,0.5,1,0.5714,1,0.6429,1,0.7143,1,0.7857,1,0.8571,1,0.9286,1,1,1,0,0,0.0714,0,0.1429,0,0.2143,0,0.2857,0,0.3571,0,0.4286,0,0.5,0,0.5714,0,0.6429,0,0.7143,0,0.7857,0,0.8571,0,0.9286,0,1,0,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1,0.5,0.9505,0.7169,0.8117,0.8909,0.6113,0.9875,0.3887,0.9875,0.1883,0.8909,0.0495,0.7169,0,0.5,0.0495,0.2831,0.1883,0.1091,0.3887,0.0125,0.6113,0.0125,0.8117,0.1091,0.9505,0.2831,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1,0.5,0.9505,0.2831,0.8117,0.1091,0.6113,0.0125,0.3887,0.0125,0.1883,0.1091,0.0495,0.2831,0,0.5,0.0495,0.7169,0.1883,0.8909,0.3887,0.9875,0.6113,0.9875,0.8117,0.8909,0.9505,0.7169,1,0.5], [0.9222,0.5689,0.6464,0.9222,0.5689,0.6464,0.9222,0.5689,0.6464,0.2451,0.2265,0.2265,0.2451,0.2265,0.2265,0.2451,0.2265,0.2265,0.9121,0.5626,0.6393,0.9121,0.5626,0.6393,0.9121,0.5626,0.6393,0.3875,0.4532,0.2857,0.3875,0.4532,0.2857,0.3875,0.4532,0.2857,0.2915,0.3355,0.2305,0.2915,0.3355,0.2305,0.2915,0.3355,0.2305,0.5335,0.3827,0.4523,0.5335,0.3827,0.4523,0.5335,0.3827,0.4523,0.4091,0.4785,0.3016,0.4091,0.4785,0.3016,0.4091,0.4785,0.3016,0.735,0.4534,0.5152,0.735,0.4534,0.5152,0.735,0.4534,0.5152,0.2264,0.2093,0.2093,0.2264,0.2093,0.2093,0.2264,0.2093,0.2093,0.5564,0.3991,0.4717,0.5564,0.3991,0.4717,0.5564,0.3991,0.4717,0.8473,0.5226,0.5939,0.8473,0.5226,0.5939,0.8473,0.5226,0.5939,0.4851,0.348,0.4113,0.4851,0.348,0.4113,0.4851,0.348,0.4113,0.3678,0.4234,0.2909,0.3678,0.4234,0.2909,0.3678,0.4234,0.2909,0.4544,0.326,0.3852,0.4544,0.326,0.3852,0.4544,0.326,0.3852,0.2955,0.3402,0.2337,0.2955,0.3402,0.2337,0.2955,0.3402,0.2337,0.5774,0.4142,0.4895,0.5774,0.4142,0.4895,0.5774,0.4142,0.4895,0.242,0.2237,0.2237,0.242,0.2237,0.2237,0.242,0.2237,0.2237,0.5741,0.4119,0.4867,0.5741,0.4119,0.4867,0.5741,0.4119,0.4867,0.2302,0.2127,0.2127,0.2302,0.2127,0.2127,0.2302,0.2127,0.2127,0.6995,0.4314,0.4903,0.6995,0.4314,0.4903,0.6995,0.4314,0.4903,0.8209,0.5063,0.5754,0.8209,0.5063,0.5754,0.8209,0.5063,0.5754,0.2235,0.2066,0.2066,0.2235,0.2066,0.2066,0.2235,0.2066,0.2066,0.3519,0.4051,0.2783,0.3519,0.4051,0.2783,0.3519,0.4051,0.2783,0.4986,0.5831,0.3676,0.4986,0.5831,0.3676,0.4986,0.5831,0.3676,0.4045,0.4731,0.2982,0.4045,0.4731,0.2982,0.4045,0.4731,0.2982,0.3011,0.3466,0.2381,0.3011,0.3466,0.2381,0.3011,0.3466,0.2381,0.7572,0.467,0.5307,0.7572,0.467,0.5307,0.7572,0.467,0.5307,0.4681,0.5474,0.3451,0.4681,0.5474,0.3451,0.4681,0.5474,0.3451,0.355,0.4087,0.2807,0.355,0.4087,0.2807,0.355,0.4087,0.2807,0.5942,0.4263,0.5038,0.5942,0.4263,0.5038,0.5942,0.4263,0.5038], [0,15,1,15,16,1,1,16,2,16,17,2,2,17,3,17,18,3,3,18,4,18,19,4,4,19,5,19,20,5,5,20,6,20,21,6,6,21,7,21,22,7,7,22,8,22,23,8,8,23,9,23,24,9,9,24,10,24,25,10,10,25,11,25,26,11,11,26,12,26,27,12,12,27,13,27,28,13,13,28,14,28,29,14,44,45,30,45,46,31,46,47,32,47,48,33,48,49,34,49,50,35,50,51,36,51,52,37,52,53,38,53,54,39,54,55,40,55,56,41,56,57,42,57,58,43,74,73,59,75,74,60,76,75,61,77,76,62,78,77,63,79,78,64,80,79,65,81,80,66,82,81,67,83,82,68,84,83,69,85,84,70,86,85,71,87,86,72]);
     const leg1 = new THREE.Mesh(leg1_geo, mat_2);
     leg1.name = "leg1";
-    leg1.position.set(0.21, -0.46, -0.1);
+    leg1.position.set(0.21, -0.46, -0.0325);
     leg1.rotation.set(0.08, 0, 0);
 
     const heelL_sandalGroup = new THREE.Group();
@@ -898,32 +894,29 @@ function createPigKlasse6() {
     heelL_sandalGroup.rotation.set(-0.0006, 0, 0);
 
     const heelR_sole_2_geo = new THREE.BoxGeometry(0.13, 0.035, 0.27);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_sole_2_geo, 0x6a6a55);
-    const heelR_sole_2 = new THREE.Mesh(heelR_sole_2_geo, mat_2);
+    const heelR_sole_2 = new THREE.Mesh(heelR_sole_2_geo, mat_9);
     heelR_sole_2.name = "heelR_sole_2";
     heelR_sole_2.position.set(0.0008, -0.6131, -0.0532);
     heelR_sole_2.rotation.set(-0.3248, -0.0322, 0.0072);
     heelL_sandalGroup.add(heelR_sole_2);
 
     const heelR_spike_2_geo = new THREE.CylinderGeometry(0.015, 0.009, 0.15, 32);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_spike_2_geo, 0x686654);
-    const heelR_spike_2 = new THREE.Mesh(heelR_spike_2_geo, mat_2);
+    const heelR_spike_2 = new THREE.Mesh(heelR_spike_2_geo, mat_9);
     heelR_spike_2.name = "heelR_spike_2";
     heelR_spike_2.position.set(0, -0.51, 0.07);
     heelR_spike_2.scale.set(1, 2.0184, 1);
     heelL_sandalGroup.add(heelR_spike_2);
 
     const heelR_ankleStrap_2_geo = new THREE.TorusGeometry(0.072, 0.012, 8, 16);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_ankleStrap_2_geo, 0x666154);
-    const heelR_ankleStrap_2 = new THREE.Mesh(heelR_ankleStrap_2_geo, mat_2);
+    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_ankleStrap_2_geo, 0x665d55);
+    const heelR_ankleStrap_2 = new THREE.Mesh(heelR_ankleStrap_2_geo, mat_0);
     heelR_ankleStrap_2.name = "heelR_ankleStrap_2";
     heelR_ankleStrap_2.position.set(0, -0.42, 0);
     heelR_ankleStrap_2.rotation.set(1.5708, 0, 0);
     heelL_sandalGroup.add(heelR_ankleStrap_2);
 
     const heelR_toeStrap_2_geo = new THREE.BoxGeometry(0.135, 0.025, 0.045);
-    if (typeof applyZombieRot === 'function') applyZombieRot(heelR_toeStrap_2_geo, 0x5e614c);
-    const heelR_toeStrap_2 = new THREE.Mesh(heelR_toeStrap_2_geo, mat_2);
+    const heelR_toeStrap_2 = new THREE.Mesh(heelR_toeStrap_2_geo, mat_9);
     heelR_toeStrap_2.name = "heelR_toeStrap_2";
     heelR_toeStrap_2.position.set(0.0038, -0.5833, -0.0993);
     heelR_toeStrap_2.rotation.set(-0.6675, -0.018, 0.0228);

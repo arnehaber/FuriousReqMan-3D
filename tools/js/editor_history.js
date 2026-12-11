@@ -152,6 +152,10 @@ transformControl.addEventListener('dragging-changed', (event) => {
         commitPendingGuiTransform();
         const obj = transformControl.object;
         if (obj) {
+            if (typeof isWalkAnimationActive === 'function' && isWalkAnimationActive() &&
+                typeof isObjectControlledByWalkAnim === 'function' && isObjectControlledByWalkAnim(obj)) {
+                setWalkAnimationEnabled(false);
+            }
             transformStateBeforeDrag = {
                 object: obj,
                 oldPos: obj.position.clone(),

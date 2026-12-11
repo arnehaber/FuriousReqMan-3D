@@ -5,6 +5,7 @@
 
 // Aktuell geladenes Modell & Auswahl
 let currentPig = null;
+let currentPigLegs = [];
 let selectedObject = null;
 
 // Undo- / Redo-Verlauf
@@ -74,6 +75,8 @@ const guiParams = {
     autoHeadshotY: true,
     headshotZ: 0,
     showGround: true,
+    walkAnimation: false,
+    walkSpeed: 0.065,
 
     undo: () => { if (typeof undo === 'function') undo(); },
     redo: () => { if (typeof redo === 'function') redo(); },

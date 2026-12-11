@@ -34,6 +34,7 @@ function createNewPig() {
         [-0.35, -0.5, 0.35],
         [0.35, -0.5, 0.35]
     ];
+    const createdLegs = [];
     legPositions.forEach((pos, i) => {
         const lGeo = legGeo.clone();
         applyZombieRotSafe(lGeo, 0xd4748c);
@@ -41,6 +42,7 @@ function createNewPig() {
         leg.name = `leg${i}`;
         leg.position.set(pos[0], pos[1], pos[2]);
         currentPig.add(leg);
+        createdLegs.push(leg);
     });
 
     currentPig.rotation.y = Math.PI;
@@ -51,6 +53,7 @@ function createNewPig() {
     guiParams.headshotY = autoDetectHeadHeight(currentPig) || 1.2;
     guiParams.headshotZ = 0;
     if (typeof updateGroundPosition === 'function') updateGroundPosition();
+    if (typeof resetWalkAnimationForNewPig === 'function') resetWalkAnimationForNewPig(createdLegs);
     refreshUIFolders();
 }
 
@@ -282,6 +285,10 @@ function buildMainFolder() {
     fMain.add(guiParams, 'showGround').name('🌱 Boden anzeigen').listen().onChange(visible => {
         if (typeof setGroundVisible === 'function') setGroundVisible(visible);
     });
+    fMain.add(guiParams, 'walkAnimation').name('🏃 Laufanimation (Leertaste)').listen().onChange(enabled => {
+        if (typeof setWalkAnimationEnabled === 'function') setWalkAnimationEnabled(enabled);
+    });
+    fMain.add(guiParams, 'walkSpeed', 0.02, 0.15, 0.005).name('⚡ Laufgeschwindigkeit').listen();
     fMain.add(guiParams, 'export').name('💾 CODE EXPORTIEREN');
     fMain.open();
     updateUndoRedoLabels();
@@ -317,6 +324,10 @@ function bindNumberTransform(folder, propKey, label, type, axis) {
     folder.add(guiParams, propKey).name(label).step(0.01).listen()
         .onChange(v => {
             if (!selectedObject) return;
+            if (typeof isWalkAnimationActive === 'function' && isWalkAnimationActive() &&
+                typeof isObjectControlledByWalkAnim === 'function' && isObjectControlledByWalkAnim(selectedObject)) {
+                setWalkAnimationEnabled(false);
+            }
             if (!pendingGuiTransform || pendingGuiTransform.object !== selectedObject) {
                 pendingGuiTransform = {
                     object: selectedObject,
@@ -648,6 +659,9 @@ function loadPig() {
 
     scene.add(currentPig);
     if (typeof updateGroundPosition === 'function') updateGroundPosition();
+    if (typeof resetWalkAnimationForNewPig === 'function') {
+        resetWalkAnimationForNewPig(pigData && Array.isArray(pigData.legs) ? pigData.legs : []);
+    }
     refreshUIFolders();
 }
 

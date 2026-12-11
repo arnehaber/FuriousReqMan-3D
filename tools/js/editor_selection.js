@@ -215,6 +215,10 @@ window.addEventListener('keydown', (e) => {
         else if (key === 'r' || code === 'KeyR') { e.preventDefault(); setTransformMode('scale'); }
         else if (key === 'l' || code === 'KeyL') { e.preventDefault(); toggleSelectionLock(); }
         else if (key === 'f' || code === 'KeyF') { e.preventDefault(); focusCameraOnSelection(); }
+        else if (code === 'Space' || e.key === ' ') {
+            e.preventDefault();
+            if (typeof toggleWalkAnimation === 'function') toggleWalkAnimation();
+        }
         else if (e.key === 'Delete' || e.key === 'Backspace') {
             e.preventDefault();
             if (selectedObject) deleteObject(selectedObject);

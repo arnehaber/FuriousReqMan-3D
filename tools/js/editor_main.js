@@ -11,8 +11,9 @@ window.addEventListener('resize', () => {
 });
 
 // Render-Loop
-function animate() {
+function animate(now) {
     requestAnimationFrame(animate);
+    if (typeof updateWalkAnimation === 'function') updateWalkAnimation(now);
     renderer.render(scene, camera);
 }
 
